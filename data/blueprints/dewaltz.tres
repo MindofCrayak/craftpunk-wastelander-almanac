@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Blueprint" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/blueprint.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dewaltz"
+display_name = "DeWaltz"
+genre = 1
+description = "A self-balancing rotary sander that hums three-quarter time."
+base_price = 42
+shelf_size = 1
+is_unlocked = true
+required_materials = {
+&"zinc": 1
+}
+required_crystals = {
+&"crystal_green": 1
+}
+required_parts = {
+&"springs": 1
+}
+required_cutout_tag = &"catalog_trade"

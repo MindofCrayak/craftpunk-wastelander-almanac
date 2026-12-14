@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Blueprint" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/blueprint.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mood_ring"
+display_name = "Mood Ring of Mild Judgment"
+genre = 3
+description = "Shifts from slate to judgmental violet whenever a haggler lowballs."
+base_price = 28
+shelf_size = 1
+is_unlocked = true
+required_materials = {
+&"filament": 1
+}
+required_crystals = {
+&"crystal_green": 1
+}
+required_parts = {}
+required_cutout_tag = &"catalog_mystic"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HorsePart" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/horse_part.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shell_arabian_toy"
+display_name = "Arabian — 80s Toy Paint"
+slot = 1
+description = "Purely cosmetic molded-plastic finish from a salvaged Breyer figurine."
+is_unlocked = true
+cargo_bonus = 0
+speed_bonus = 0.0
+crystal_resistance = 0.0
+shell_tint = Color(0.86, 0.84, 0.80, 1)
+silhouette_name = "Arabian"

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://src/shaders/printed_street_panorama.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/paper_light_color = Color(0.905882, 0.870588, 0.784314, 1)
+shader_parameter/ink_dark_color = Color(0.109804, 0.176471, 0.2, 1)
+shader_parameter/moss_shadow_color = Color(0.172549, 0.309804, 0.286275, 1)
+shader_parameter/desaturation = 0.78
+shader_parameter/halftone_strength = 0.34
+shader_parameter/halftone_dot_px = 4.0
+shader_parameter/roller_streak_strength = 0.04
+shader_parameter/fold_panels = 4
+shader_parameter/fold_crease_strength = 0.35
+shader_parameter/damp_bottom_strength = 0.68

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <rect x="10" y="10" width="140" height="140" rx="6" fill="#ebe3d1" stroke="#23201c" stroke-width="4" stroke-dasharray="8 4"/>
+  <rect x="20" y="20" width="120" height="120" fill="none" stroke="#23201c" stroke-width="2"/>
+  <!-- Gear + Crescent Moon Woodcut -->
+  <circle cx="80" cy="80" r="36" fill="none" stroke="#23201c" stroke-width="6" stroke-dasharray="10 6"/>
+  <circle cx="80" cy="80" r="24" fill="none" stroke="#23201c" stroke-width="2.5"/>
+  <path d="M88,60 A20,20 0 1,0 88,100 A14,14 0 1,1 88,60 Z" fill="#23201c"/>
+  <!-- Cancellation wavy lines -->
+  <path d="M18,124 Q45,114 72,124 T142,124" fill="none" stroke="#8b2626" stroke-width="2.5" opacity="0.75"/>
+</svg>

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"town1_bazaar"
+display_name = "The Patchwork Bazaar"
+location_type = 0
+archetype = "bazaar"
+act = 1
+is_unlocked = true
+map_position = Vector2(480, 260)
+description = "Tarp-roofed stalls draped in carpet scraps and hanging lanterns. Loves Domestic, Magic & Automata."
+genre_demand = {
+0: 1.35,
+1: 0.75,
+2: 1.0,
+3: 1.4,
+4: 1.25
+}
+resident_npcs = PackedStringArray("Saffron the Rag-Picker", "Tinkerer Pip")
+searchable_clues = PackedStringArray("A faded bazaar flyer mentions the Field Agent traded here three days before the crash.", "Tucked under a rug: a stamped brass token from Town 2.")
+available_resources = Array[StringName]([])
+base_hazard_level = 0.0

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/decor_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"brass_wind_chime"
+display_name = "Salvaged Brass Wind-Chimes"
+vibe = 2
+mount_zone = 0
+description = "Hangs under the awning. Soft metallic chimes draw Magic & Adventure browsers, slightly distracting Trade folks."
+tint_color = Color(0.78, 0.68, 0.42, 1)
+cost = 22
+genre_modifiers = {
+1: -0.1,
+2: 0.2,
+3: 0.25
+}
+foot_traffic_bonus = 0.1

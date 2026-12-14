@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"town1_schoolhouse"
+display_name = "Old Brick Schoolhouse"
+location_type = 0
+archetype = "school"
+act = 1
+is_unlocked = true
+map_position = Vector2(740, 250)
+description = "Half-collapsed chalkboards and library steps used as a community hall. Strong Magic & Adventure demand."
+genre_demand = {
+0: 1.15,
+1: 0.7,
+2: 1.3,
+3: 1.45,
+4: 1.0
+}
+resident_npcs = PackedStringArray("Archivist Hollis", "Scout-Kid Wren")
+searchable_clues = PackedStringArray("Chalk notes on the slate list Moon-Phase crystal surges.", "A torn yearbook page—someone circled the Town Head's portrait in red ink.")
+available_resources = Array[StringName]([])
+base_hazard_level = 0.0

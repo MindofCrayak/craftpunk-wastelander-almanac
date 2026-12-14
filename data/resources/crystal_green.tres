@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ResourceItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/resource_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"crystal_green"
+display_name = "Green Bronsonite (Moss-Spotted Chip)"
+category = 2
+tier = 1
+crystal_color = 1
+description = "Ubiquitous Tier-1 Bronsonite shard. Balanced compass pull; zero social friction."
+base_value = 10
+resonance_color = Color(0.22, 0.88, 0.36, 1)

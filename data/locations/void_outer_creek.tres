@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"void_outer_creek"
+display_name = "Outer Void: Shallow Creekbed"
+location_type = 1
+act = 1
+is_unlocked = true
+map_position = Vector2(1180, 520)
+description = "A mist-choked drainage basin littered with old-world scrap and exposed Blue Crystals at Low Tide."
+genre_demand = {}
+available_resources = Array[StringName]([&"wire", &"hinges", &"gears", &"filament", &"aluminum", &"crystal_green", &"crystal_blue"])
+base_hazard_level = 0.25

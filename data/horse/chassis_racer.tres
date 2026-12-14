@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HorsePart" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/horse_part.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"chassis_racer"
+display_name = "Racer Frame"
+slot = 0
+description = "Lightweight tubular chassis tuned for swift Void runs."
+is_unlocked = true
+cargo_bonus = 0
+speed_bonus = 0.3
+crystal_resistance = 0.05
+shell_tint = Color(0.75, 0.72, 0.65, 1)
+silhouette_name = "Racer"

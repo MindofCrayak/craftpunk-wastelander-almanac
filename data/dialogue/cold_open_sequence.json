@@ -1,0 +1,252 @@
+{
+  "sequence_id": "cold_open_wreck_v1",
+  "nodes": [
+    {
+      "id": "arrival_01",
+      "speaker": "NARRATOR",
+      "text": "Cold Cascadia squall-rain hammers the cedar needles. Rounding the washed-out bend, the scavengers you hitched a ride with are gone—and the ditch ahead is choked with splintered wood and wet canvas.",
+      "next": "arrival_02"
+    },
+    {
+      "id": "arrival_02",
+      "speaker": "NARRATOR",
+      "text": "A postal merchant's wagon lies overturned off the shoulder, its robotic draft-horse powered down on its flank. Twenty paces into the ferns lies the driver, face-down in the mud—a fresh bullet hole still smoking through his oilskin coat.",
+      "next": "arrival_03"
+    },
+    {
+      "id": "arrival_03",
+      "speaker": "NARRATOR",
+      "text": "One gloved hand clutches a crumpled page of schedules. The other is locked around a raw, humming shard of jagged Purple Crystal.",
+      "action": "wait_hotspot_crystal"
+    },
+    {
+      "id": "spark_touch_01",
+      "speaker": "NARRATOR",
+      "action": "awaken_spark_peel",
+      "text": "The instant your wet fingers brush the facet, the flat grey paper of the world rips wide open. Beneath the mud, the ferns, and the broken axle glows a razor-sharp architect's grid—every hinge, vector, and seam waiting to be redrawn.",
+      "next": "spark_touch_02"
+    },
+    {
+      "id": "spark_touch_02",
+      "speaker": "NARRATOR",
+      "text": "You gasp and stagger a half-step back. Your boot heels strike something hollow and metallic in the weeds—TINK.",
+      "action": "close_spark_peel_and_wait_owl"
+    },
+    {
+      "id": "owl_zap_01",
+      "speaker": "NARRATOR",
+      "action": "zap_owl_awake",
+      "text": "Static leaps from your palm straight into a dented brass owl half-buried beside the workbench. Dual aperture shutters snap wide; a tiny shortwave speaker crackles to life inside its chest.",
+      "next": "owl_zap_02"
+    },
+    {
+      "id": "owl_zap_02",
+      "speaker": "OWL",
+      "text": "Unhand my < Cranium/Chassis >, you soggy < Turnip/Looter >! Stand back! I am armed with < Postal Regulations/Tetanus >—[CLICK]—wait. Wait. Your fingers are humming.",
+      "next": "owl_zap_03"
+    },
+    {
+      "id": "owl_zap_03",
+      "speaker": "OWL",
+      "text": "You bled a raw Purple < Shard/Bronsonite > straight through my mainspring and didn't fry your own nervous system. You're... < Sparked/Useful >. How infuriatingly convenient.",
+      "next": "owl_zap_04"
+    },
+    {
+      "id": "owl_zap_04",
+      "speaker": "OWL",
+      "text": "My < Master/Dead Man > didn't drive off this embankment. We were < Run Down/Silenced >—[STATIC BURST]—ahem. My skull key is missing and my lexicon gear is bent. Quiet a moment. Listen under the wagon bed.",
+      "next": "owl_zap_05"
+    },
+    {
+      "id": "owl_zap_05",
+      "speaker": "NARRATOR",
+      "text": "From beneath the pinned rear sideboard comes a frantic, muffled rustling and the faint tick of a miniature brass telemetry harness.",
+      "action": "wait_hotspot_axle"
+    },
+    {
+      "id": "scout_listen_01",
+      "speaker": "OWL",
+      "text": "The < Scout/Accomplice > is still strapped into the rangefinder rig! Pry up that cedar plank—which little beast did you just pull out of the mud?",
+      "is_scout_picker": true,
+      "choices": [
+        {
+          "scout_id": "spider",
+          "label": "Fuzzy Giant Jumping Spider — rhythmic leg-taps [Silk-Sense: Wider Cache Detection]",
+          "arachnophobia_label": "Moss-Shell Hermit Beetle — rhythmic antennae-taps [Silk-Sense: Wider Cache Detection]",
+          "next": "scout_picked_spider"
+        },
+        {
+          "scout_id": "opossum",
+          "label": "Wasteland Opossum — dramatic hiss & wet snuffle [Scrap Rat: Bonus Parts & Materials]",
+          "next": "scout_picked_opossum"
+        },
+        {
+          "scout_id": "crow",
+          "label": "Soot-Winged Magpie-Crow — cocky metallic caw [Glint-Eye: Spots Rare Cutouts & Stamps]",
+          "next": "scout_picked_crow"
+        },
+        {
+          "scout_id": "ferret",
+          "label": "Burrowing Banded Ferret — rapid dooking chuckle [Tunnel Dash: Faster Speed & Calm Nerves]",
+          "next": "scout_picked_ferret"
+        }
+      ]
+    },
+    {
+      "id": "scout_picked_spider",
+      "speaker": "OWL",
+      "text": "Ah. Eight legs, zero < Dignity/Fear >, and tremorsense sharp enough to hear a rusted bolt through three feet of silt. Stop petting it.",
+      "next": "scout_fetch_intro"
+    },
+    {
+      "id": "scout_picked_opossum",
+      "speaker": "OWL",
+      "text": "Wonderful. Half theatrical < Corpse/Thespian >, half bottomless scrap-pouch. Try not to startle it or it'll play dead until Tuesday.",
+      "next": "scout_fetch_intro"
+    },
+    {
+      "id": "scout_picked_crow",
+      "speaker": "OWL",
+      "text": "A feathered < Kleptomaniac/Archivist >. Hide your shiny Mint Stamps, though I admit nothing spots dry paper in a wet ruin faster.",
+      "next": "scout_fetch_intro"
+    },
+    {
+      "id": "scout_picked_ferret",
+      "speaker": "OWL",
+      "text": "Pure tube-shaped < Momentum/Recklessness >. Point it at a collapsed culvert and try to keep up with the dial.",
+      "next": "scout_fetch_intro"
+    },
+    {
+      "id": "scout_fetch_intro",
+      "speaker": "OWL",
+      "text": "The steed's < Heart/Battery Core > cracked on impact, and neither of us is lifting a two-ton shop wagon by hand. Turn the brass harness crank—send your Scout down the ditch for Galvanized Zinc, Copper Wire, and a clean Green shard.",
+      "next": "scout_fetch_run"
+    },
+    {
+      "id": "scout_fetch_run",
+      "action": "launch_scout_fetch_tutorial",
+      "next": "battery_craft_intro"
+    },
+    {
+      "id": "battery_craft_intro",
+      "speaker": "OWL",
+      "text": "Not terrible. You didn't even steer into the < Glass-Kelp/Ditch >. Now step up to the fold-down workbench, open your < Spark/Drafting Grid >, and guide Zinc, Wire, and Green Crystal onto the Battery Core imprint.",
+      "next": "battery_craft_run"
+    },
+    {
+      "id": "battery_craft_run",
+      "action": "launch_battery_craft_tutorial",
+      "next": "horse_boot_01"
+    },
+    {
+      "id": "horse_boot_01",
+      "speaker": "NARRATOR",
+      "action": "boot_horse_and_right_wagon",
+      "text": "You slam the warm Battery Core into the steed's chest housing. Twin headlamp optics flicker amber, brass tendons lock, and with one steady winch-pull the robotic horse hauls the wagon cleanly back onto all four wheels.",
+      "next": "burial_ask_01"
+    },
+    {
+      "id": "burial_ask_01",
+      "speaker": "OWL",
+      "text": "The axle held. Half the interior crate stock survived intact. Which leaves... [LONG MECHANICAL CLICK] ...I hate to ask a stranger. Truly. Could you move my < Master/Friend > out of the road wash?",
+      "next": "burial_ask_02"
+    },
+    {
+      "id": "burial_ask_02",
+      "speaker": "OWL",
+      "text": "If you leave a body unwarded in wet Cascadia loam, the < Red Stone/Parasite > will eventually root and bloom from his bones. How we leave this mile-marker is on your hands.",
+      "action": "wait_hotspot_predecessor"
+    },
+    {
+      "id": "burial_prompt_01",
+      "speaker": "NARRATOR",
+      "text": "As you lift his shoulders from the ferns, a dented tin lunchbox stamped with the Wastelander Almanac crest slips loose from beneath his ribs. The storm rain slackens to a mossy mist.",
+      "choices": [
+        {
+          "label": "Dig a deep grave under the cedars and speak the Ward-Spell so no Red Crystal ever feeds on him.",
+          "ledger_effects": {
+            "flags": {
+              "predecessor_buried": true,
+              "wreck_red_bloom_active": false
+            },
+            "counters": {
+              "owl_trust": 2
+            },
+            "people_delta": 15,
+            "money_delta": 0
+          },
+          "next": "burial_outcome_warded"
+        },
+        {
+          "label": "Bury him under a roadside cairn, but leave the soil unwarded—let a Red Crystal bloom here down the road.",
+          "ledger_effects": {
+            "flags": {
+              "predecessor_buried": true,
+              "wreck_red_bloom_active": true
+            },
+            "counters": {
+              "owl_trust": 0
+            },
+            "people_delta": 0,
+            "money_delta": 10
+          },
+          "next": "burial_outcome_unwarded"
+        },
+        {
+          "label": "Pull him into the fern brush to clear the wheel-ruts and keep moving before whoever shot him circles back.",
+          "ledger_effects": {
+            "flags": {
+              "predecessor_buried": false,
+              "wreck_red_bloom_active": true
+            },
+            "counters": {
+              "owl_trust": -1
+            },
+            "people_delta": 0,
+            "money_delta": 15
+          },
+          "next": "burial_outcome_unburied"
+        }
+      ]
+    },
+    {
+      "id": "burial_outcome_warded",
+      "speaker": "OWL",
+      "text": "...Thank you. He spent twenty years keeping < Strangers/Neighbors > from turning into quarry stone. It would have been < Obscene/Profitable > to let him become one.",
+      "next": "open_lunchbox_01"
+    },
+    {
+      "id": "burial_outcome_unwarded",
+      "speaker": "OWL",
+      "text": "A stacked stone cairn and an < Unwarded/Seeded > bed. Practical. Grim, mind you—when that ground starts glowing crimson next month, don't expect me to applaud.",
+      "next": "open_lunchbox_01"
+    },
+    {
+      "id": "burial_outcome_unburied",
+      "speaker": "OWL",
+      "text": "Cold < Efficiency/Cowardice >. Still—dead couriers don't outrun live rifles, and the ferns will glow red here soon enough whether I < Scold/Mourn > or not.",
+      "next": "open_lunchbox_01"
+    },
+    {
+      "id": "open_lunchbox_01",
+      "action": "show_lunchbox_cache_modal",
+      "next": "depart_pitch_01"
+    },
+    {
+      "id": "depart_pitch_01",
+      "speaker": "OWL",
+      "text": "You're a natural with the < Grid/Spark >, you have nowhere drier to sleep, and my master's Ironford delivery ledger still has four overdue stops.",
+      "next": "depart_pitch_02"
+    },
+    {
+      "id": "depart_pitch_02",
+      "speaker": "OWL",
+      "text": "Fair warning: everyone in Ironford < Loved/Owed > the old man. Roll through the shipyard gate in his rig and they'll assume you shot him for the axle-grease. Put out the unbroken packets, hang up something welcoming, and let's go clear your < Name/Ledger >.",
+      "next": "depart_execute"
+    },
+    {
+      "id": "depart_execute",
+      "action": "complete_cold_open_to_ironford"
+    }
+  ]
+}

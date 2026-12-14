@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HorsePart" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/horse_part.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"chassis_draft"
+display_name = "Draft Frame"
+slot = 0
+description = "Heavy-duty welded frame built for hauling extra storefront cargo."
+is_unlocked = true
+cargo_bonus = 2
+speed_bonus = 0.0
+crystal_resistance = 0.1
+shell_tint = Color(0.75, 0.72, 0.65, 1)
+silhouette_name = "Draft"

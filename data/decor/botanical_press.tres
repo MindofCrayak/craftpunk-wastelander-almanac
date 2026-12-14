@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/decor_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"botanical_press"
+display_name = "Botanical Almanac Spread"
+vibe = 2
+mount_zone = 1
+description = "Pressed wasteland flora and moon charts. Draws mystics and scouts."
+tint_color = Color(0.72, 0.82, 0.68, 1)
+cost = 18
+genre_modifiers = {
+1: -0.1,
+2: 0.15,
+3: 0.35
+}
+foot_traffic_bonus = 0.12

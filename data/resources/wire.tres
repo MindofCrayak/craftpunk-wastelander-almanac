@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ResourceItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/resource_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wire"
+display_name = "Copper Wire"
+category = 0
+crystal_color = 0
+description = "Spools of salvaged wiring for motion, tethers, and circuits."
+base_value = 4
+resonance_color = Color(1, 1, 1, 1)

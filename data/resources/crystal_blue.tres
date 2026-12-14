@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ResourceItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/resource_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"crystal_blue"
+display_name = "Blue Bronsonite (Creekbed Pebble)"
+category = 2
+tier = 1
+crystal_color = 4
+description = "Tier-1 waterbed Bronsonite. Fluid S-curve; cools engines & purifies water."
+base_value = 18
+resonance_color = Color(0.20, 0.62, 0.96, 1)

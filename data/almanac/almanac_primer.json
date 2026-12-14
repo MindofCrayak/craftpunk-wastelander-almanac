@@ -1,0 +1,58 @@
+{
+  "section_title": "THE WASTELANDER ALMANAC — FIRST EDITION PRIMER (REPRINTED)",
+  "pages": [
+    {
+      "page_id": "primer_01_skyfall",
+      "headline": "I. When the Sky Fell Over Cascadia",
+      "woodcut_id": "woodcut_meteor_sound",
+      "body_bbcode": "Three generations past, the autumn sky split above Puget Sound and rained burning stone across highway, harbor, and timberland. Old grids died in a week. What survived were the printed archives—mail-order catalogs, shop manuals, botany guides, and fashion folios—by which the first Sparked dreamers reshaped raw matter back into shelter.",
+      "fine_print": "Archive Addendum 4-B: Pre-fall observatory logs filed by Dr. E. Bronson classify the mutagenic mineral as 'Bronsonite' (Silicate-Resonant Class IV). No working wastelander uses the term.",
+      "margin_notes": [
+        {
+          "required_flag": "lunchbox_01_recovered",
+          "author": "PREDECESSOR",
+          "ink_hex": "#5c3a21",
+          "note_text": "Folks forget the Almanac started as a free mail route, not a landlord. Remember who we print for."
+        }
+      ]
+    },
+    {
+      "page_id": "primer_02_ward_spell",
+      "headline": "II. The Universal Ward-Spell",
+      "woodcut_id": "woodcut_ward_pendant",
+      "body_bbcode": "Unwarded crystal warps root, beast, and memory alike. Yet you do not need the Crafter Spark to stay whole. Bind any cut shard in clean wire, hold it over chalk or salt, and speak the First Edition cadence aloud. Once warded, wear your stone near the collarbone; its hum will steady and its sickness will sleep.",
+      "fine_print": "Public Service Mandate: This cadence belongs to every soul on the road and may never be tariffed or abridged.",
+      "margin_notes": [
+        {
+          "required_flag": "lunchbox_01_recovered",
+          "author": "PREDECESSOR",
+          "ink_hex": "#7a2020",
+          "note_text": "Check the Miremont pendants! Someone on the island is shaving three syllables off the cadence—those stones leak after a month."
+        }
+      ]
+    },
+    {
+      "page_id": "primer_03_crystal_grades",
+      "headline": "III. Of the Four Stones & The Red Custom",
+      "woodcut_id": "woodcut_four_crystals",
+      "body_bbcode": "[b]Green[/b] roots anywhere rain falls and drives everyday work.\n[b]Blue[/b] gathers in shallow creekbeds and low-tide flats, cooling and purifying all it touches.\n[b]Purple[/b] clings to dead substations and wakes brass automata to speech.\n[b]Red[/b] blooms solely from mortal remains—carrying unmatched strength for monuments and heavy frames. Some households shun Red dust altogether; others pledge their bones freely ('Let me grow for you'). Once cut and set, no eye can tell a gift from a crime.",
+      "fine_print": "Merchants are advised to label Red-cored packets plainly when trading in Red-Free districts.",
+      "margin_notes": [
+        {
+          "required_flag": "owl_booted",
+          "author": "OWL",
+          "ink_hex": "#4b3869",
+          "note_text": "< Sentiment/Superstition > aside: Red-Free buyers in Miremont will slam the shutter in your face if you mix crimson stock on clean shelves."
+        }
+      ]
+    },
+    {
+      "page_id": "primer_04_spark_and_stamps",
+      "headline": "IV. Manifestation Packets & Postal Tender",
+      "woodcut_id": "woodcut_stamp_scale",
+      "body_bbcode": "A Sparked Crafter need not haul finished doors or iceboxes through the mud. Wrap raw Material, Mechanical Parts, and a charged Stone inside a clear printed picture; seal the [b]Intention Packet[/b] tight, and any buyer may unwrap and manifest the work at home.\n\nAll honest routes settle accounts in Almanac Postage:\n• [b]Pre-Sorted Stamp[/b] (1¢)  • [b]Postmarked Stamp[/b] (10¢)\n• [b]Mint Stamp[/b] (100¢)      • [b]Commemorative[/b] (1,000¢)",
+      "fine_print": "Guaranteed Exchange: Licensed couriers and town gates honor raw crystal shards whenever stamp pouches run dry.",
+      "margin_notes": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Blueprint" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/blueprint.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"glow_patch"
+display_name = "Glow-Patch Nightlight"
+genre = 0
+tier = 1
+uses_red_crystal = false
+description = "Basic glowing sticker Manifestation Packet; Ironford Act 1 staple."
+base_price = 25
+shelf_size = 1
+is_unlocked = true
+required_materials = {
+&"filament": 1
+}
+required_crystals = {
+&"crystal_green": 1
+}
+required_parts = {}
+required_cutout_tag = &"catalog_domestic"

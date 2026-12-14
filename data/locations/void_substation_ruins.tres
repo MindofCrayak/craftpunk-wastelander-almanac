@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"void_substation_ruins"
+display_name = "Outer Void: Dead Substation"
+city_name = "Outer Void"
+access_rule = "always"
+location_type = 1
+archetype = "void"
+act = 1
+is_unlocked = true
+map_position = Vector2(1020, 620)
+description = "Humming pre-Fall relay yard choked with copper coils and volatile Purple Bronsonite clusters."
+genre_demand = {}
+resident_npcs = PackedStringArray()
+searchable_clues = PackedStringArray()
+available_resources = Array[StringName]([&"wire", &"gears", &"springs", &"carbon", &"crystal_green", &"crystal_purple"])
+base_hazard_level = 0.4

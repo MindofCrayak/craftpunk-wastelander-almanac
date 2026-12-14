@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ironford_foundry_gate"
+display_name = "Ironford: Foundry Tollgate"
+city_name = "Ironford"
+access_rule = "always"
+location_type = 0
+archetype = "trade_sector"
+act = 1
+is_unlocked = true
+map_position = Vector2(360, 420)
+description = "Smelter workers and foremen pass Barb Lindholm's weigh-station. High demand for Trade & Automata."
+genre_demand = {
+0: 0.8,
+1: 1.4,
+2: 1.0,
+3: 0.6,
+4: 1.25
+}
+resident_npcs = PackedStringArray("Hector Morales (Union)", "Barb Lindholm (Weigh-Master)", "Nadia Okafor (Industrialist)")
+searchable_clues = PackedStringArray("Barb's balance log: scrap weights leaving Ironford under Director Vance's seal never match the tollgate.", "Hector's co-op bay: strictly Red-Free Bronsonite only.")
+available_resources = Array[StringName]([])
+base_hazard_level = 0.0

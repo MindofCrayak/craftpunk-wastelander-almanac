@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bastion_lunar_door"
+display_name = "Bastion Sol: Lunar Door Undercity"
+city_name = "Bastion Sol"
+access_rule = "new_moon"
+location_type = 0
+archetype = "school"
+act = 3
+is_unlocked = true
+map_position = Vector2(1180, 180)
+description = "Crystal-inlaid viaduct—ONLY opens on New Moon nights. High Automata & Luxury demand."
+genre_demand = {
+0: 1.1,
+1: 1.0,
+2: 1.2,
+3: 1.35,
+4: 1.55
+}
+resident_npcs = PackedStringArray("Julian Park (Architect)", "Madame Solange", "Simone Delacroix (Columnist)")
+searchable_clues = PackedStringArray("Julian's blueprints reveal structural Red Crystal blocks inside Magistrate Orlok's newest tower.", "Simone's gala guest list hints at 'The Red Harvest' ledger.")
+available_resources = Array[StringName]([])
+base_hazard_level = 0.0

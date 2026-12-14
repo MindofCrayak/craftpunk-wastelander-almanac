@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"town1_market_square"
+display_name = "Ironford: Union Square & Tin Garage"
+city_name = "Ironford"
+access_rule = "always"
+location_type = 0
+archetype = "foundry_gate"
+act = 1
+is_unlocked = true
+map_position = Vector2(620, 340)
+description = "Suspicious locals, Old Benny, and Bucky's Off-Shift Crew gather here. Strong Domestic & Magic demand."
+genre_demand = {
+0: 1.35,
+1: 0.85,
+2: 1.1,
+3: 1.3,
+4: 0.9
+}
+resident_npcs = PackedStringArray("Old Benny", "Sal Brennan (Reporter)", "Bucky Halvorsen")
+searchable_clues = PackedStringArray("Sal Brennan's broadsheet draft: 'Vance is sabotaging Void bridges to trap workers in Stamp debt.'", "Bucky's tin garage smells of mower oil and burnt filament.")
+available_resources = Array[StringName]([])
+base_hazard_level = 0.0

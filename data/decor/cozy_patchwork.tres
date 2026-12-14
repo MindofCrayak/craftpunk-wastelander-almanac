@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/decor_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cozy_patchwork"
+display_name = "Better Homes & Wastelands Banner"
+vibe = 0
+mount_zone = 0
+description = "Quilted magazine clippings taped over the awning. Attracts homesteaders, puts off roughnecks."
+tint_color = Color(0.86, 0.78, 0.66, 1)
+cost = 15
+genre_modifiers = {
+0: 0.3,
+1: -0.1
+}
+foot_traffic_bonus = 0.15

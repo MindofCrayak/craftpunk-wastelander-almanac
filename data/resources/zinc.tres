@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ResourceItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/resource_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"zinc"
+display_name = "Zinc Ingot"
+category = 1
+crystal_color = 0
+description = "Corrosion-resistant metal base favored by toolmakers."
+base_value = 8
+resonance_color = Color(1, 1, 1, 1)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ResourceItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/resource_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"filament"
+display_name = "Polymer Filament"
+category = 1
+crystal_color = 0
+description = "Lightweight spooled base material for small static crafts."
+base_value = 5
+resonance_color = Color(1, 1, 1, 1)

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Blueprint" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/blueprint.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"walkie_stalkie"
+display_name = "Walkie-Stalkie"
+genre = 2
+description = "Short-range field transceiver that whispers when crystal fog thickens."
+base_price = 38
+shelf_size = 1
+is_unlocked = true
+required_materials = {
+&"aluminum": 1
+}
+required_crystals = {
+&"crystal_blue": 1
+}
+required_parts = {
+&"wire": 1
+}
+required_cutout_tag = &"catalog_field"

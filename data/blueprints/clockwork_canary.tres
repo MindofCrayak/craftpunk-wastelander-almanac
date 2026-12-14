@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Blueprint" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/blueprint.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"clockwork_canary"
+display_name = "Clockwork Canary"
+genre = 4
+description = "Brass songbird that chirps warning trills near unstable Void surges."
+base_price = 52
+shelf_size = 2
+is_unlocked = true
+required_materials = {
+&"carbon": 1
+}
+required_crystals = {
+&"crystal_blue": 1
+}
+required_parts = {
+&"gears": 1,
+&"hinges": 1
+}
+required_cutout_tag = &"catalog_automata"

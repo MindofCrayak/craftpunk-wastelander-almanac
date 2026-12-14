@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/decor_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"copper_kettle_crate"
+display_name = "Copper Kettle & Apple Crate"
+vibe = 0
+mount_zone = 2
+description = "Sidewalk floor prop steaming with cedar tea. Big boost to Domestic & Foot Traffic; dampens Magic."
+tint_color = Color(0.76, 0.48, 0.34, 1)
+cost = 25
+genre_modifiers = {
+0: 0.25,
+3: -0.1
+}
+foot_traffic_bonus = 0.15

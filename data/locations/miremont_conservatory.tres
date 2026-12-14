@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"miremont_conservatory"
+display_name = "Miremont: Conservatory Steps"
+city_name = "Miremont"
+access_rule = "low_tide"
+location_type = 0
+archetype = "bazaar"
+act = 2
+is_unlocked = true
+map_position = Vector2(960, 220)
+description = "Tidal Island spire—reachable ONLY at Low Tide. High Magic & Domestic demand (Red-Free preferred by Mama Celeste)."
+genre_demand = {
+0: 1.35,
+1: 0.8,
+2: 1.15,
+3: 1.5,
+4: 1.1
+}
+resident_npcs = PackedStringArray("Mama Celeste (Red-Free)", "Dr. Priya Basu", "Jun-Ho (Naturalist)")
+searchable_clues = PackedStringArray("Toby's Mudlark chalk marks show Steward Gideon's printed tide tables don't match the moon.", "Owen's rainwater jars ripple hours before Void crystal-algae creeps ashore.")
+available_resources = Array[StringName]([])
+base_hazard_level = 0.0

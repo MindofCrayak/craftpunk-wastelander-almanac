@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ResourceItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/resource_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"crystal_purple"
+display_name = "Purple Bronsonite (Transformer Spark)"
+category = 2
+tier = 1
+crystal_color = 3
+description = "Tier-1 substation Bronsonite. Erratic forked jump; powers Automata."
+base_value = 28
+resonance_color = Color(0.68, 0.26, 0.94, 1)

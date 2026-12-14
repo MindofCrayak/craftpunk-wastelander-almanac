@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/decor_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"chalkboard_easel"
+display_name = "Sidewalk Chalkboard Easel"
+vibe = 3
+mount_zone = 2
+description = "Hand-lettered A-frame sign on the sidewalk. Pulls extra foot traffic and Trade buyers."
+tint_color = Color(0.24, 0.28, 0.26, 1)
+cost = 20
+genre_modifiers = {
+0: -0.05,
+1: 0.2
+}
+foot_traffic_bonus = 0.18

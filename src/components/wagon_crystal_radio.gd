@@ -152,11 +152,28 @@ func _apply_tuning(silent_boot: bool) -> void:
 					WorldLedger.set_flag("crystal_radio_station_id", active_station_id)
 					WorldLedger.set_flag("crystal_radio_freq_mhz", snappedf(current_freq_mhz, 0.1))
 					if not silent_boot:
+						_play_detent_click()
 						station_locked.emit(active_station_id, current_freq_mhz)
 						owl_radio_remark.emit(st["owl_line"])
 				break
 	else:
 		_readout_label.text = "%.1f MHz — [Shortwave Static...]" % current_freq_mhz
+
+
+func _play_detent_click() -> void:
+	var click_path := "res://assets/audio/radio_detent.ogg"
+	var stream: AudioStream = null
+	if ResourceLoader.exists(click_path):
+		stream = load(click_path)
+	elif FileAccess.file_exists(click_path):
+		stream = AudioStreamOggVorbis.load_from_buffer(FileAccess.get_file_as_bytes(click_path))
+	if stream != null:
+		var p := AudioStreamPlayer.new()
+		p.stream = stream
+		p.volume_db = -5.0
+		p.finished.connect(p.queue_free)
+		add_child(p)
+		p.play()
 
 
 func _draw_frequency_needle() -> void:

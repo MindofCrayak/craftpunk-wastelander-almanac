@@ -18,6 +18,8 @@ var _hud_label: Label
 var _drafting_bg_rect: ColorRect
 var _weather_rig: CanvasLayer
 var _crystal_radio: PanelContainer
+var _sfx_player: AudioStreamPlayer
+var _sfx_cache: Dictionary = {}
 
 
 func _ready() -> void:
@@ -25,6 +27,9 @@ func _ready() -> void:
 	EventBus.phase_changed.connect(_on_phase_changed)
 	EventBus.day_ended.connect(_on_day_ended)
 	EventBus.item_sold.connect(_on_item_sold)
+	EventBus.item_crafted.connect(_on_item_crafted)
+	EventBus.shelf_updated.connect(_on_shelf_updated)
+	EventBus.decor_updated.connect(_on_decor_updated)
 	EventBus.inventory_changed.connect(_refresh_hud)
 	EventBus.theme_colors_updated.connect(_apply_theme_colors)
 
@@ -105,12 +110,14 @@ func _build_root() -> void:
 	hud_layer.add_child(_crystal_radio)
 	_weather_rig.call("set_crystal_radio", _crystal_radio)
 
+	_sfx_player = AudioStreamPlayer.new()
+	_sfx_player.volume_db = -6.0
+	add_child(_sfx_player)
+
 	# Diegetic Almanac Overlay
 	var almanac_scene: PackedScene = load("res://src/ui/almanac_overlay.tscn")
 	_almanac = almanac_scene.instantiate()
 	add_child(_almanac)
-	if _almanac.get_child_count() > 1 and _almanac.get_child(1) is Control:
-		(_almanac.get_child(1) as Control).theme = almanac_theme
 
 
 func _toggle_radio() -> void:
@@ -127,6 +134,35 @@ func _on_day_ended(_d: int, _m: int, _s: String) -> void:
 
 func _on_item_sold(_id: StringName, _p: int) -> void:
 	_refresh_hud()
+	_play_sfx("res://assets/audio/coin_sale.ogg")
+
+
+func _on_item_crafted(_id: StringName) -> void:
+	_play_sfx("res://assets/audio/craft_snap.ogg")
+
+
+func _on_shelf_updated() -> void:
+	_play_sfx("res://assets/audio/shelf_tick.ogg")
+
+
+func _on_decor_updated() -> void:
+	_play_sfx("res://assets/audio/ui_click.ogg")
+
+
+func _play_sfx(res_path: String) -> void:
+	if _sfx_player == null:
+		return
+	var stream: AudioStream = _sfx_cache.get(res_path, null)
+	if stream == null:
+		if ResourceLoader.exists(res_path):
+			stream = load(res_path)
+		elif FileAccess.file_exists(res_path):
+			stream = AudioStreamOggVorbis.load_from_buffer(FileAccess.get_file_as_bytes(res_path))
+		if stream != null:
+			_sfx_cache[res_path] = stream
+	if stream != null:
+		_sfx_player.stream = stream
+		_sfx_player.play()
 
 
 func _on_phase_changed(new_phase: int) -> void:

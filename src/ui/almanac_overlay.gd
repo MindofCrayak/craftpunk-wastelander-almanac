@@ -2,8 +2,11 @@ extends CanvasLayer
 ## Diegetic Wastelander Almanac overlay (Primer, Inventory, Blueprints, 16-Day Calendar, Horse, Ledger/Editorial).
 
 const EpilogueRuleScript: GDScript = preload("res://src/data/epilogue_rule_data.gd")
+const CleanReaderScript: GDScript = preload("res://addons/consoleforge/nodes/clean_reader_overlay.gd")
+const ThemeBuilderScript: GDScript = preload("res://src/ui/almanac_theme.gd")
 
 var _panel: PanelContainer
+var _clean_reader: PanelContainer
 var _tab_container: TabContainer
 var _inventory_label: RichTextLabel
 var _blueprints_box: VBoxContainer
@@ -69,8 +72,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_almanac"):
 		toggle()
 		get_viewport().set_input_as_handled()
+	elif visible and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
+		_toggle_clean_reader()
+		get_viewport().set_input_as_handled()
 	elif visible and event.is_action_pressed("ui_cancel"):
-		toggle()
+		if _clean_reader != null and _clean_reader.visible:
+			_clean_reader.visible = false
+		else:
+			toggle()
 		get_viewport().set_input_as_handled()
 
 
@@ -87,16 +96,29 @@ func _build_ui() -> void:
 	dim.color = Color(0.08, 0.07, 0.06, 0.72)
 	add_child(dim)
 
+	var center_wrap := CenterContainer.new()
+	center_wrap.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(center_wrap)
+
 	_panel = PanelContainer.new()
-	_panel.set_anchors_preset(Control.PRESET_CENTER)
 	_panel.custom_minimum_size = Vector2(1240, 780)
-	_panel.position = Vector2(-620, -390)
+	_panel.theme = ThemeBuilderScript.call("build_theme")
 	var spread_tex: Texture2D = TextureCache.load_asset_texture("res://assets/ui/almanac_spread_bg.jpg")
 	if spread_tex != null:
 		var sbt := StyleBoxTexture.new()
 		sbt.texture = spread_tex
 		_panel.add_theme_stylebox_override("panel", sbt)
-	add_child(_panel)
+	var wear_shader: Shader = load("res://addons/consoleforge/shaders/parchment_wear.gdshader")
+	if wear_shader != null:
+		var wear_mat := ShaderMaterial.new()
+		wear_mat.shader = wear_shader
+		wear_mat.set_shader_parameter("edge_burn", 0.22)
+		wear_mat.set_shader_parameter("grain_strength", 0.04)
+		_panel.material = wear_mat
+	center_wrap.add_child(_panel)
+
+	_clean_reader = CleanReaderScript.new()
+	add_child(_clean_reader)
 
 	var margin := MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 36)
@@ -117,6 +139,11 @@ func _build_ui() -> void:
 	title.add_theme_font_size_override("font_size", 28)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
+
+	var reader_btn := Button.new()
+	reader_btn.text = "Clean Reader [R]"
+	reader_btn.pressed.connect(_toggle_clean_reader)
+	header.add_child(reader_btn)
 
 	var close_btn := Button.new()
 	close_btn.text = "Close Book [Tab / Esc]"
@@ -185,6 +212,43 @@ func _build_ui() -> void:
 	save_row.add_child(load_btn)
 	ledger_vbox.add_child(save_row)
 	_tab_container.add_child(ledger_vbox)
+
+
+func _toggle_clean_reader() -> void:
+	if _clean_reader == null:
+		return
+	if _clean_reader.visible:
+		_clean_reader.visible = false
+		return
+	var station_doc := {
+		"title": "THE WASTELANDER ALMANAC — %s M%d D%d" % [CalendarSystem.get_season_name(), CalendarSystem.month, CalendarSystem.day],
+		"archetype": "field_almanac",
+		"layers": {
+			"L1": {
+				"widgets": [
+					{
+						"type": "scroll_letter",
+						"heading": "Field Agent Summary",
+						"body": "Treasury: %s\nIronford Trust: %d  |  Subscribers: %d  |  People vs. Money: %+d\nActive Stop: %s\nWeather: %s  |  Tide: %s  |  Moon: %s" % [
+							GameState.format_stamps(GameState.stamps_cents),
+							GameState.ironford_trust,
+							GameState.subscribers,
+							GameState.people_vs_money_score,
+							String(GameState.active_location_id),
+							CalendarSystem.get_weather_name(),
+							CalendarSystem.get_tide_state_name(),
+							CalendarSystem.get_moon_phase_name(),
+						]
+					}
+				]
+			}
+		}
+	}
+	_clean_reader.call("populate", station_doc, null, [
+		"Tip: Use the Text Size slider (16–38px) for comfortable reading on Steam Deck or desktop.",
+		"Press R or Esc to close Clean Reader."
+	])
+	_clean_reader.visible = true
 
 
 func _refresh_all() -> void:

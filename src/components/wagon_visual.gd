@@ -48,11 +48,15 @@ func _draw() -> void:
 	for i in range(GameState.MAX_DECOR_SLOTS):
 		var decor_id: StringName = GameState.decor_slots[i]
 		var slot_x: float = -165.0 + float(i) * 105.0
-		var banner_rect := Rect2(slot_x, -142, 86, 26)
+		var banner_rect := Rect2(slot_x, -142, 86, 36)
 		if decor_id != &"":
-			var decor: DecorItem = CraftingDB.get_decor(decor_id)
-			var col: Color = decor.tint_color if decor != null else Color.WHITE
-			draw_rect(banner_rect, col)
+			var banner_tex: Texture2D = TextureCache.load_asset_texture("res://assets/decor/%s.jpg" % String(decor_id))
+			if banner_tex != null:
+				draw_texture_rect(banner_tex, banner_rect, false)
+			else:
+				var decor: DecorItem = CraftingDB.get_decor(decor_id)
+				var col: Color = decor.tint_color if decor != null else Color.WHITE
+				draw_rect(banner_rect, col)
 			draw_rect(banner_rect, trim_col, false, 2.0)
 
 	# 6 Physical Shelf Slots along counter with visual stacked Packet depletion

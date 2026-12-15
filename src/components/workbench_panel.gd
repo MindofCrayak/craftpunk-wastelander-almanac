@@ -56,7 +56,7 @@ func _build_ui() -> void:
 	mat_frame.size_flags_horizontal = SIZE_EXPAND_FILL
 	add_child(mat_frame)
 
-	var mat_tex: Texture2D = TextureCache.load_asset_texture("res://assets/crafting/workbench_mat.svg")
+	var mat_tex: Texture2D = TextureCache.load_asset_texture("res://assets/crafting/workbench_mat.jpg")
 	if mat_tex != null:
 		var mat_bg := TextureRect.new()
 		mat_bg.set_anchors_preset(PRESET_FULL_RECT)
@@ -135,7 +135,7 @@ func _refresh() -> void:
 				var need: int = int(req_dict[item_id])
 				var have: int = GameState.get_resource_count(StringName(item_id))
 				var id_str := String(item_id)
-				var icon_path := ("res://assets/crystals/%s.jpg" % id_str) if id_str.begins_with("crystal_") else ("res://assets/crafting/%s.svg" % id_str)
+				var icon_path := ("res://assets/crystals/%s.jpg" % id_str) if id_str.begins_with("crystal_") else ("res://assets/crafting/%s.png" % id_str)
 				var ing_tex: Texture2D = TextureCache.load_asset_texture(icon_path)
 				if ing_tex != null:
 					var ing_icon := TextureRect.new()

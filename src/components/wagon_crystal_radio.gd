@@ -162,7 +162,7 @@ func _apply_tuning(silent_boot: bool) -> void:
 func _draw_frequency_needle() -> void:
 	var w: float = _frequency_band.size.x
 	var h: float = _frequency_band.size.y
-	var plate_tex: Texture2D = TextureCache.load_asset_texture("res://assets/ui/radio_dial_plate.svg")
+	var plate_tex: Texture2D = TextureCache.load_asset_texture("res://assets/ui/radio_dial_plate.jpg")
 	if plate_tex != null:
 		_frequency_band.draw_texture_rect(plate_tex, Rect2(Vector2.ZERO, _frequency_band.size), false)
 	else:

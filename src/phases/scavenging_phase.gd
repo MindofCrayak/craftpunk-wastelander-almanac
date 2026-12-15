@@ -51,14 +51,20 @@ func _ready() -> void:
 
 
 func _build_scout_cursor_sprite() -> void:
-	if GameState.get_display_scout_name() != "Crow":
-		return
-	var crow_tex: Texture2D = TextureCache.load_asset_texture("res://assets/cutouts/scout_crow_harness.png")
-	if crow_tex == null:
+	var scout_name: String = GameState.get_display_scout_name()
+	var tex_path: String = "res://assets/cutouts/scout_crow_harness.png"
+	match scout_name:
+		"Opossum": tex_path = "res://assets/cutouts/scout_opossum.png"
+		"Ferret": tex_path = "res://assets/cutouts/scout_ferret.png"
+		"Giant Spider": tex_path = "res://assets/cutouts/scout_spider.png"
+		"Tiny Brass Crab": tex_path = "res://assets/cutouts/scout_beetle.png"
+	var s_tex: Texture2D = TextureCache.load_asset_texture(tex_path)
+	if s_tex == null:
 		return
 	_scout_sprite = Sprite2D.new()
-	_scout_sprite.texture = crow_tex
-	_scout_sprite.scale = Vector2(0.055, 0.055)
+	_scout_sprite.texture = s_tex
+	var s_scale: float = 64.0 / maxf(1.0, float(s_tex.get_height()))
+	_scout_sprite.scale = Vector2(s_scale, s_scale)
 	_scout_sprite.position = _scout_pos
 	_scout_sprite.z_index = 6
 	var cutout_mat := ShaderMaterial.new()
@@ -420,7 +426,7 @@ func _draw() -> void:
 	draw_circle(_scout_pos, 13.0, Color(0.95, 0.92, 0.84, 1.0))
 	draw_line(_scout_pos, _scout_pos + Vector2.from_angle(_heading_rad) * 28.0, Color(0.95, 0.92, 0.84, 1.0), 3.0)
 
-	var bezel_tex: Texture2D = TextureCache.load_asset_texture("res://assets/ui/scout_compass_bezel.svg")
+	var bezel_tex: Texture2D = TextureCache.load_asset_texture("res://assets/ui/scout_compass_bezel.png")
 	if bezel_tex != null:
 		draw_texture_rect(bezel_tex, Rect2(_dial_center - Vector2(88, 88), Vector2(176, 176)), false)
 	else:

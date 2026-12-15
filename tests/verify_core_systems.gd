@@ -129,10 +129,13 @@ func _run_all_checks() -> void:
 	GameState.people_vs_money_score = 25
 	_expect(bool(ep_rule.call("matches_world_state")), "EpilogueRuleData should match satisfied flags & People leaning")
 
-	# 8. TextureCache .png and .svg loading
+	# 8. TextureCache .png and .jpg loading across newly converted Stitch assets
 	_expect(TextureCache.load_asset_texture("res://assets/cutouts/wagon_foldout.png") != null, "Expected wagon_foldout.png to load")
-	_expect(TextureCache.load_asset_texture("res://assets/ui/almanac_spread_border.svg") != null, "Expected almanac_spread_border.svg to load")
-	_expect(TextureCache.load_asset_texture("res://assets/crafting/workbench_mat.svg") != null, "Expected workbench_mat.svg to load")
+	_expect(TextureCache.load_asset_texture("res://assets/cutouts/npc_barb_lindholm.png") != null, "Expected npc_barb_lindholm.png to load")
+	_expect(TextureCache.load_asset_texture("res://assets/cutouts/scout_beetle.png") != null, "Expected scout_beetle.png to load")
+	_expect(TextureCache.load_asset_texture("res://assets/ui/almanac_spread_bg.jpg") != null, "Expected almanac_spread_bg.jpg to load")
+	_expect(TextureCache.load_asset_texture("res://assets/crafting/workbench_mat.jpg") != null, "Expected workbench_mat.jpg to load")
+	_expect(TextureCache.load_asset_texture("res://assets/crafting/gears.png") != null, "Expected gears.png to load")
 
 	# 9. Atomic SaveManager v3 round-trip (GameState + Calendar + WorldLedger + PinboardTracker)
 	WorldLedger.set_flag("audit_sentinel_flag", "verified")

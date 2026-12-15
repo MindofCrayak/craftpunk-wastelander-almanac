@@ -91,7 +91,7 @@ func _build_ui() -> void:
 	_panel.set_anchors_preset(Control.PRESET_CENTER)
 	_panel.custom_minimum_size = Vector2(1240, 780)
 	_panel.position = Vector2(-620, -390)
-	var spread_tex: Texture2D = TextureCache.load_asset_texture("res://assets/ui/almanac_spread_border.svg")
+	var spread_tex: Texture2D = TextureCache.load_asset_texture("res://assets/ui/almanac_spread_bg.jpg")
 	if spread_tex != null:
 		var sbt := StyleBoxTexture.new()
 		sbt.texture = spread_tex

@@ -385,7 +385,7 @@ func _build_workbench_room() -> Control:
 
 	var win_street := TextureRect.new()
 	win_street.set_anchors_preset(PRESET_FULL_RECT)
-	win_street.texture = TextureCache.load_asset_texture("res://assets/panoramas/ironford_streetview_bg.jpg")
+	win_street.texture = TextureCache.load_asset_texture("res://assets/maps/ironford_streetview_bg.jpg")
 	win_street.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	win_street.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	win_street.modulate = Color(0.95, 0.96, 0.92, 0.72)

@@ -25,7 +25,7 @@ func _build_ui() -> void:
 
 	var hdr_row := HBoxContainer.new()
 	hdr_row.add_theme_constant_override("separation", 14)
-	var seal_tex: Texture2D = TextureCache.load_asset_texture("res://assets/ui/stamp_seal_emblem.svg")
+	var seal_tex: Texture2D = TextureCache.load_asset_texture("res://assets/ui/stamp_seal_emblem.png")
 	if seal_tex != null:
 		var seal_rect := TextureRect.new()
 		seal_rect.texture = seal_tex

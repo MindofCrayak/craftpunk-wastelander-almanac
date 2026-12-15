@@ -71,7 +71,15 @@ func _rebuild_layers() -> void:
 	gloss_mat.set_shader_parameter("glossiness", 0.78)
 
 	# --- LAYER 0: Printed & Folded Street Panorama + Locked CivicPhotoPatch ---
-	var bg_tex: Texture2D = TextureCache.load_asset_texture("res://assets/maps/ironford_streetview_bg.jpg")
+	var pano_path: String = "res://assets/maps/ironford_streetview_bg.jpg"
+	var loc_str: String = String(_location.id)
+	if loc_str.contains("miremont") or loc_str.contains("bazaar"):
+		pano_path = "res://assets/maps/bazaar_streetview_bg.jpg"
+	elif loc_str.contains("bastion") or loc_str.contains("school"):
+		pano_path = "res://assets/maps/schoolhouse_streetview_bg.jpg"
+	elif loc_str.contains("void") or loc_str.contains("gas"):
+		pano_path = "res://assets/maps/gas_station_streetview_bg.jpg"
+	var bg_tex: Texture2D = TextureCache.load_asset_texture(pano_path)
 	if bg_tex != null:
 		var bg_spr := Sprite2D.new()
 		bg_spr.texture = bg_tex
@@ -131,7 +139,13 @@ func _rebuild_layers() -> void:
 
 	# --- LAYER 3: People (6-8 FPS Stop-Motion Paper-Doll NPCs) ---
 	var torn_shader: Shader = load("res://src/shaders/torn_paper_cutout.gdshader")
-	var hector_tex: Texture2D = TextureCache.load_asset_texture("res://assets/cutouts/npc_hector_morales.png")
+	var npc_textures: Dictionary = {
+		"Hector": TextureCache.load_asset_texture("res://assets/cutouts/npc_hector_morales.png"),
+		"Barb": TextureCache.load_asset_texture("res://assets/cutouts/npc_barb_lindholm.png"),
+		"Nadia": TextureCache.load_asset_texture("res://assets/cutouts/npc_nadia_okafor.png"),
+		"Benny": TextureCache.load_asset_texture("res://assets/cutouts/npc_old_benny.png"),
+		"Sal": TextureCache.load_asset_texture("res://assets/cutouts/npc_sal_brennan.png"),
+	}
 	var npc_count: int = _location.resident_npcs.size()
 	for npc_i in range(npc_count):
 		var npc_name: String = _location.resident_npcs[npc_i]
@@ -141,10 +155,17 @@ func _rebuild_layers() -> void:
 		rig.position = Vector2(npc_x, -40.0)
 		rig.target_fps = 7.0
 
-		if npc_name.contains("Hector") and hector_tex != null:
+		var matched_tex: Texture2D = null
+		for key_name: String in npc_textures.keys():
+			if npc_name.contains(key_name) and npc_textures[key_name] != null:
+				matched_tex = npc_textures[key_name]
+				break
+
+		if matched_tex != null:
 			var spr := Sprite2D.new()
-			spr.texture = hector_tex
-			spr.scale = Vector2(0.11, 0.11)
+			spr.texture = matched_tex
+			var target_scale: float = 128.0 / maxf(1.0, float(matched_tex.get_height()))
+			spr.scale = Vector2(target_scale, target_scale)
 			var torn_mat := ShaderMaterial.new()
 			torn_mat.shader = torn_shader
 			spr.material = torn_mat

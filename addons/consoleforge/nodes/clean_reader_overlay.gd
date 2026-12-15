@@ -75,7 +75,7 @@ func _on_size_changed(val: float) -> void:
 	_rich_text.add_theme_font_size_override("normal_font_size", _font_px)
 	_rich_text.add_theme_font_size_override("bold_font_size", _font_px + 2)
 
-func populate(station: Dictionary, inventory: CFInventoryStore, live_messages: Array[String] = []) -> void:
+func populate(station: Dictionary, inventory: Variant = null, live_messages: Array[String] = []) -> void:
 	var title: String = str(station.get("title", "Artifact"))
 	_title_label.text = "CLEAN READER — " + title
 	var bb: PackedStringArray = []

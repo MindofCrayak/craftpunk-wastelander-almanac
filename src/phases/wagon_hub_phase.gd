@@ -114,6 +114,10 @@ func _on_decor_or_shelf_updated() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _active_room == RoomView.WORKBENCH and _workbench_scout_open:
+		if event.is_action_pressed("ui_up"):
+			_set_vertical_extension(false)
+		return
 	if event.is_action_pressed("ui_left"):
 		_switch_room(posmod(int(_active_room) - 1, 3) as RoomView)
 	elif event.is_action_pressed("ui_right"):
